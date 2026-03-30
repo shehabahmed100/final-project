@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+  --primary-color: #6a0572; /* بنفسجي داكن */
+  --secondary-color: #ab83a7; /* بنفسجي فاتح */
+  --accent-color: #f7b32b; /* أصفر برتقالي */
+  --background-light: #f0e6ef; /* خلفية فاتحة */
+  --background-dark: #3a003a; /* خلفية داكنة جدا */
+  --text-light: #ffffff;
+  --text-dark: #333333;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--background-light);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* لمنع ظهور شريط التمرير الأفقي غير المرغوب فيه */
+}
+
+/* بعض الأنماط العامة لـ h1, p */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+p {
+  line-height: 1.6;
+}
+
+/* تجاوز بعض أنماط Bootstrap الافتراضية إن وجدت */
+.navbar {
+  background-color: var(--background-dark) !important;
+}
+
+.navbar-brand, .nav-link {
+  color: var(--text-light) !important;
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  color: var(--accent-color) !important;
+}
+
+.footer {
+  background-color: var(--background-dark) !important;
+  color: var(--text-light) !important;
+}
+.App-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1; /* هذا يجعل المحتوى الرئيسي ينمو ويضع الـ footer في الأسفل */
+}
+/* ProductCard animations and styling */
+.product-card-creative {
+  transform: rotate(var(--random-rotation, -3deg)) scale(0.98); /* تدوير عشوائي */
+  transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out;
+  cursor: pointer;
+  border: 2px solid var(--accent-color) !important;
+  box-shadow: 8px 8px 0px var(--secondary-color); /* ظل "قفزي" */
+  position: relative;
+  overflow: hidden;
+  background-color: white; /* خلفية بيضاء للبطاقة */
+}
+
+.product-card-creative:hover {
+  transform: rotate(0deg) scale(1.03); /* استقامة وتكبير عند التمرير */
+  box-shadow: 15px 15px 0px var(--primary-color);
+  z-index: 10; /* لجعلها تظهر فوق البطاقات الأخرى عند التكبير */
+}
+
+.product-card-creative .card-img-top {
+  border-bottom: 4px dashed var(--accent-color) !important;
+  filter: grayscale(20%); /* تأثير خفيف على الصورة */
+  transition: filter 0.3s ease;
+}
+
+.product-card-image-wrapper {
+  height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #f9f2fc;
+}
+
+.product-card-img {
+  width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+.product-card-creative:hover .card-img-top {
+  filter: grayscale(0%);
+}
+
+.product-detail-image {
+  max-height: 520px;
+  width: 100%;
+  object-fit: contain;
+  background-color: #ffffff;
+}
+
+.product-card-creative .card-title {
+  color: var(--primary-color) !important;
+  font-size: 1.4rem;
+}
+
+.product-card-creative .card-text {
+  color: var(--text-dark);
+}
+
+.product-card-creative .btn-add-to-cart-creative {
+  background-color: var(--accent-color) !important;
+  border-color: var(--accent-color) !important;
+  color: var(--text-dark) !important;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-add-to-cart-creative:hover {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--text-light) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .product-card-creative {
+    transform: rotate(0deg) scale(1); /* إزالة الدوران على الشاشات الصغيرة */
+    box-shadow: 5px 5px 0px var(--secondary-color);
+  }
+  .product-card-creative:hover {
+    transform: scale(1.02);
+    box-shadow: 8px 8px 0px var(--primary-color);
+  }
+}
